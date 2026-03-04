@@ -1,3 +1,0 @@
-D:\Software\msys2\ucrt64\bin\cmake.exe -E rm -f CMakeFiles\ThoughtForge.dir/objects.a
-D:\Software\msys2\ucrt64\bin\ar.exe qc CMakeFiles\ThoughtForge.dir/objects.a @CMakeFiles\ThoughtForge.dir\objects1.rsp
-D:\Software\msys2\ucrt64\bin\g++.exe -g -mwindows -Wl,--whole-archive CMakeFiles\ThoughtForge.dir/objects.a -Wl,--no-whole-archive -o ThoughtForge.exe -Wl,--out-implib,libThoughtForge.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\ThoughtForge.dir\linkLibs.rsp
