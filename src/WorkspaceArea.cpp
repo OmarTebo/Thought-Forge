@@ -5,6 +5,8 @@
 #include <QScrollBar>
 #include <QTextBrowser>
 #include <QTextBlock>
+#include <QTextBlockFormat>
+#include <QTextCursor>
 #include <QTextDocument>
 #include <QTextEdit>
 #include <QVBoxLayout>
@@ -92,14 +94,19 @@ void WorkspaceArea::setEditorText(const QString &text)
 {
     m_editor->setPlainText(text);
 
-    // Apply spacing ONLY between paragraphs (when Enter is pressed)
-    // Soft-wrapped lines will retain their normal default line-height.
-    QTextCursor cursor(m_editor->document());
-    cursor.select(QTextCursor::Document);
+    // Explicitly iterate through all internal blocks to guarantee formatting
+    QTextDocument *doc = m_editor->document();
+    for (QTextBlock block = doc->begin(); block != doc->end(); block = block.next()) {
+        QTextBlockFormat fmt = block.blockFormat();
 
-    QTextBlockFormat format;
-    format.setBottomMargin(14); // Obsidian's paragraph gap size
-    cursor.mergeBlockFormat(format);
+        // 140% line height for readable soft-wrapped text
+        fmt.setLineHeight(140, QTextBlockFormat::ProportionalHeight);
+        // 12px gap applied only at the end of the block (hard return/new paragraph)
+        fmt.setBottomMargin(12);
+
+        QTextCursor blockCursor(block);
+        blockCursor.setBlockFormat(fmt);
+    }
 }
 
 void WorkspaceArea::setTitles(const QString &editorTitle, const QString &viewerTitle)
