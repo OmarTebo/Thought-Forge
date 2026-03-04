@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.16)
+project(ThoughtForge VERSION 1.0.0 LANGUAGES CXX)
+
+# Require C++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Enable Qt's auto-generation tools
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
+# Tell CMake where MSYS2 Qt6 is
+set(CMAKE_PREFIX_PATH "D:/Software/msys2/ucrt64")
+
+# Find Qt6 (Requiring at least 6.10 as requested)
+find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui Widgets)
+
+# Source files
+set(SOURCES
+    src/main.cpp
+    src/MarkdownEditor.cpp
+    src/MarkdownEditor.h
+)
+
+# Create executable
+add_executable(ThoughtForge 
+    WIN32
+    ${SOURCES})
+
+# Link Qt6 libraries
+target_link_libraries(ThoughtForge PRIVATE 
+    Qt6::Core 
+    Qt6::Gui 
+    Qt6::Widgets
+)

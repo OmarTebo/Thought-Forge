@@ -1,0 +1,28 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "UCRT64 Qt6",
+            "compilerPath": "D:/Software/msys2/ucrt64/bin/g++.exe",
+            "intelliSenseMode": "windows-gcc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "D:/Software/msys2/ucrt64/include/c++/15.2.0",
+                "D:/Software/msys2/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32",
+                "D:/Software/msys2/ucrt64/include",
+                "D:/Software/msys2/ucrt64/include/qt6",
+                "D:/Software/msys2/ucrt64/include/qt6/QtCore",
+                "D:/Software/msys2/ucrt64/include/qt6/QtGui",
+                "D:/Software/msys2/ucrt64/include/qt6/QtWidgets",
+                "D:/Programming/Projects/14-Days Projects/frotty_pwm/include"
+            ],
+            "defines": [
+                "QT_CORE_LIB",
+                "QT_GUI_LIB",
+                "QT_WIDGETS_LIB"
+            ]
+        }
+    ]
+}
