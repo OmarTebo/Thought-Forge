@@ -3,6 +3,7 @@
 #include <QFont>
 #include <QLabel>
 #include <QScrollBar>
+#include <QSignalBlocker>
 #include <QTextBrowser>
 #include <QTextBlock>
 #include <QTextBlockFormat>
@@ -92,21 +93,27 @@ QString WorkspaceArea::editorText() const
 
 void WorkspaceArea::setEditorText(const QString &text)
 {
+    // 1. Mute the editor so it doesn't trigger 1,000 live-preview updates while loading
+    const QSignalBlocker blocker(m_editor);
+
     m_editor->setPlainText(text);
 
-    // Explicitly iterate through all internal blocks to guarantee formatting
+    // 2. Group the formatting into a single layout operation for maximum performance
+    QTextCursor cursor(m_editor->document());
+    cursor.beginEditBlock();
+
+    QTextBlockFormat fmt;
+    fmt.setLineHeight(140, QTextBlockFormat::ProportionalHeight);
+    fmt.setBottomMargin(12);
+
+    // 3. Apply the format (now lightning fast because signals and rendering are paused)
     QTextDocument *doc = m_editor->document();
     for (QTextBlock block = doc->begin(); block != doc->end(); block = block.next()) {
-        QTextBlockFormat fmt = block.blockFormat();
-
-        // 140% line height for readable soft-wrapped text
-        fmt.setLineHeight(140, QTextBlockFormat::ProportionalHeight);
-        // 12px gap applied only at the end of the block (hard return/new paragraph)
-        fmt.setBottomMargin(12);
-
         QTextCursor blockCursor(block);
         blockCursor.setBlockFormat(fmt);
     }
+
+    cursor.endEditBlock();
 }
 
 void WorkspaceArea::setTitles(const QString &editorTitle, const QString &viewerTitle)
