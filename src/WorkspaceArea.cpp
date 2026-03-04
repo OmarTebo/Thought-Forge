@@ -3,9 +3,8 @@
 #include <QFont>
 #include <QLabel>
 #include <QScrollBar>
-#include <QTextBlockFormat>
 #include <QTextBrowser>
-#include <QTextCursor>
+#include <QTextBlock>
 #include <QTextDocument>
 #include <QTextEdit>
 #include <QVBoxLayout>
@@ -92,16 +91,6 @@ QString WorkspaceArea::editorText() const
 void WorkspaceArea::setEditorText(const QString &text)
 {
     m_editor->setPlainText(text);
-
-    // Apply Obsidian-style line height and paragraph spacing to plain text
-    QTextCursor cursor(m_editor->document());
-    cursor.select(QTextCursor::Document);
-    
-    QTextBlockFormat format;
-    format.setLineHeight(160, QTextBlockFormat::ProportionalHeight); // 1.6 line height
-    format.setBottomMargin(12); // Spacing between paragraphs
-    
-    cursor.mergeBlockFormat(format);
 }
 
 void WorkspaceArea::setTitles(const QString &editorTitle, const QString &viewerTitle)
@@ -123,8 +112,27 @@ void WorkspaceArea::setFileTitles(const QString &fileName)
 void WorkspaceArea::setProcessedMarkdown(const QString &markdown)
 {
     QScrollBar *bar = m_viewer->verticalScrollBar();
-    const int value = bar->value();
+    int value = bar->value();
+
+    // 1. Parse the Markdown
     m_viewer->setMarkdown(markdown);
+
+    // 2. Fix Qt's hardcoded 0px paragraph margins
+    QTextDocument *doc = m_viewer->document();
+    for (QTextBlock block = doc->begin(); block != doc->end(); block = block.next()) {
+        QTextBlockFormat fmt = block.blockFormat();
+
+        // headingLevel() == 0 means it is a standard paragraph or list item, NOT an H1/H2/H3
+        if (fmt.headingLevel() == 0) {
+            fmt.setBottomMargin(12); // Obsidian-style paragraph spacing
+            fmt.setLineHeight(150, QTextBlockFormat::ProportionalHeight); // 1.5x Line Height
+
+            QTextCursor cursor(block);
+            cursor.setBlockFormat(fmt);
+        }
+    }
+
+    // 3. Restore scroll position
     bar->setValue(value);
 }
 
@@ -138,6 +146,7 @@ QTextBrowser *WorkspaceArea::viewer() const
     return m_viewer;
 }
 
-void WorkspaceArea::clearEditor() {
-    setEditorText(""); // Re-uses the formatting logic from setEditorText
+void WorkspaceArea::clearEditor()
+{
+    m_editor->clear();
 }
