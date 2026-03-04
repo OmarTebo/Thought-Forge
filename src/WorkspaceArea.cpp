@@ -91,6 +91,15 @@ QString WorkspaceArea::editorText() const
 void WorkspaceArea::setEditorText(const QString &text)
 {
     m_editor->setPlainText(text);
+
+    // Apply spacing ONLY between paragraphs (when Enter is pressed)
+    // Soft-wrapped lines will retain their normal default line-height.
+    QTextCursor cursor(m_editor->document());
+    cursor.select(QTextCursor::Document);
+
+    QTextBlockFormat format;
+    format.setBottomMargin(14); // Obsidian's paragraph gap size
+    cursor.mergeBlockFormat(format);
 }
 
 void WorkspaceArea::setTitles(const QString &editorTitle, const QString &viewerTitle)
@@ -148,5 +157,5 @@ QTextBrowser *WorkspaceArea::viewer() const
 
 void WorkspaceArea::clearEditor()
 {
-    m_editor->clear();
+    setEditorText(QString());
 }
