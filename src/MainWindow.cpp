@@ -439,20 +439,17 @@ void MainWindow::selectAll()
 
 void MainWindow::setEditorOnlyView()
 {
-    m_workspace->editor()->show();
-    m_workspace->viewer()->hide();
+    m_workspace->showEditorOnly();
 }
 
 void MainWindow::setViewerOnlyView()
 {
-    m_workspace->editor()->hide();
-    m_workspace->viewer()->show();
+    m_workspace->showViewerOnly();
 }
 
 void MainWindow::setSplitView()
 {
-    m_workspace->editor()->show();
-    m_workspace->viewer()->show();
+    m_workspace->showSplitView();
 }
 
 void MainWindow::toggleSplitOrientation()

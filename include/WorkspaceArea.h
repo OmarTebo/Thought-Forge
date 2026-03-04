@@ -27,6 +27,10 @@ public:
     QTextEdit *editor() const;
     QTextBrowser *viewer() const;
 
+    void showEditorOnly();
+    void showViewerOnly();
+    void showSplitView();
+
 signals:
     void editorTextChanged();
     void linkClicked(const QUrl &link);

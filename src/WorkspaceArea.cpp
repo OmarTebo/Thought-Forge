@@ -36,7 +36,7 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
     m_editor = new QTextEdit(editorContainer);
     m_editor->setFont(baseFont);
     m_editor->setStyleSheet(
-        QStringLiteral("QTextEdit { padding: 10px; border: none; color: #dcddde; }"));
+        QStringLiteral("QTextEdit { padding: 5px; border: none; color: #dcddde; }"));
 
     editorLayout->addWidget(m_editorLabel);
     editorLayout->addWidget(m_editorTitle);
@@ -172,4 +172,34 @@ QTextBrowser *WorkspaceArea::viewer() const
 void WorkspaceArea::clearEditor()
 {
     setEditorText(QString());
+}
+
+void WorkspaceArea::showEditorOnly()
+{
+    if (QWidget *editorContainer = widget(0)) {
+        editorContainer->show();
+    }
+    if (QWidget *viewerContainer = widget(1)) {
+        viewerContainer->hide();
+    }
+}
+
+void WorkspaceArea::showViewerOnly()
+{
+    if (QWidget *editorContainer = widget(0)) {
+        editorContainer->hide();
+    }
+    if (QWidget *viewerContainer = widget(1)) {
+        viewerContainer->show();
+    }
+}
+
+void WorkspaceArea::showSplitView()
+{
+    if (QWidget *editorContainer = widget(0)) {
+        editorContainer->show();
+    }
+    if (QWidget *viewerContainer = widget(1)) {
+        viewerContainer->show();
+    }
 }
