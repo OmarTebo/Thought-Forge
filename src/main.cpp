@@ -1,10 +1,12 @@
-#include "MarkdownEditor.h"
 #include <QApplication>
+#include "MarkdownEditor.h"
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[])
+{
     QApplication app(argc, argv);
-    
-    // Set global stylesheet to match Python behavior
+    QApplication::setOrganizationName("ThoughtForgeApp");
+    QApplication::setApplicationName("ThoughtForge");
+
     app.setStyleSheet("QWidget { font-size: 14px; }");
 
     MarkdownEditor win;

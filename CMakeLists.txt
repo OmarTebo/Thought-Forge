@@ -20,17 +20,20 @@ find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui Widgets)
 set(SOURCES
     src/main.cpp
     src/MarkdownEditor.cpp
-    src/MarkdownEditor.h
+    include/MarkdownEditor.h
 )
 
 # Create executable
-add_executable(ThoughtForge 
-    WIN32
-    ${SOURCES})
+add_executable(ThoughtForge WIN32 ${SOURCES})
+
+target_include_directories(ThoughtForge PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
 
 # Link Qt6 libraries
-target_link_libraries(ThoughtForge PRIVATE 
-    Qt6::Core 
-    Qt6::Gui 
+target_link_libraries(ThoughtForge PRIVATE
+    Qt6::Core
+    Qt6::Gui
     Qt6::Widgets
 )
+
