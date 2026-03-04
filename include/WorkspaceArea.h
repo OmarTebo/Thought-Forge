@@ -21,6 +21,7 @@ public:
 
     void setTitles(const QString &editorTitle, const QString &viewerTitle);
     void setFileTitles(const QString &fileName);
+    void clearEditor();
     void setProcessedMarkdown(const QString &markdown);
 
     QTextEdit *editor() const;

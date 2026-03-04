@@ -254,7 +254,7 @@ void MainWindow::newFile()
         return;
     }
 
-    m_workspace->setEditorText(QString());
+    m_workspace->clearEditor();
     m_workspace->editor()->document()->setModified(false);
     m_currentFilePath.clear();
     m_workspace->setFileTitles(QStringLiteral("Untitled"));

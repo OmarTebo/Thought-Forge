@@ -1,8 +1,11 @@
 #include "WorkspaceArea.h"
 
+#include <QFont>
 #include <QLabel>
 #include <QScrollBar>
+#include <QTextBlockFormat>
 #include <QTextBrowser>
+#include <QTextCursor>
 #include <QTextDocument>
 #include <QTextEdit>
 #include <QVBoxLayout>
@@ -16,6 +19,7 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
       m_editor(nullptr),
       m_viewer(nullptr)
 {
+    QFont baseFont(QStringLiteral("Segoe UI"), 11); // 11pt is approx 15px
     // Editor container
     auto *editorContainer = new QWidget(this);
     auto *editorLayout = new QVBoxLayout(editorContainer);
@@ -28,11 +32,9 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
         QStringLiteral("font-size: 16px; font-weight: bold; color: #888; padding: 5px 10px;"));
 
     m_editor = new QTextEdit(editorContainer);
-
-    // Typography and padding for editor
-    m_editor->document()->setDefaultStyleSheet(
-        QStringLiteral("p { line-height: 150%; margin-top: 6px; margin-bottom: 6px; }"));
-    m_editor->setStyleSheet(QStringLiteral("QTextEdit { padding: 10px; border: none; }"));
+    m_editor->setFont(baseFont);
+    m_editor->setStyleSheet(
+        QStringLiteral("QTextEdit { padding: 10px; border: none; color: #dcddde; }"));
 
     editorLayout->addWidget(m_editorLabel);
     editorLayout->addWidget(m_editorTitle);
@@ -52,11 +54,17 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
     m_viewer = new QTextBrowser(viewerContainer);
     m_viewer->setOpenExternalLinks(false);
     m_viewer->setOpenLinks(false);
+    m_viewer->setFont(baseFont);
 
     // Typography and padding for viewer
     m_viewer->document()->setDefaultStyleSheet(
-        QStringLiteral("p, li { line-height: 150%; margin-top: 10px; margin-bottom: 10px; } "
-                       "h1, h2, h3 { margin-top: 20px; margin-bottom: 10px; }"));
+        "body { font-family: 'Segoe UI', sans-serif; font-size: 11pt; color: #dcddde; }"
+        "p, li { line-height: 1.6; margin-top: 8px; margin-bottom: 8px; }"
+        "h1 { font-size: 1.8em; color: #ffffff; margin-top: 18px; margin-bottom: 8px; font-weight: bold; }"
+        "h2 { font-size: 1.5em; color: #ffffff; margin-top: 16px; margin-bottom: 8px; font-weight: bold; }"
+        "h3 { font-size: 1.2em; color: #ffffff; margin-top: 14px; margin-bottom: 6px; font-weight: bold; }"
+        "a { color: #58a6ff; text-decoration: none; }"
+    );
     m_viewer->setStyleSheet(QStringLiteral("QTextBrowser { padding: 10px; border: none; }"));
 
     viewerLayout->addWidget(m_viewerLabel);
@@ -84,6 +92,16 @@ QString WorkspaceArea::editorText() const
 void WorkspaceArea::setEditorText(const QString &text)
 {
     m_editor->setPlainText(text);
+
+    // Apply Obsidian-style line height and paragraph spacing to plain text
+    QTextCursor cursor(m_editor->document());
+    cursor.select(QTextCursor::Document);
+    
+    QTextBlockFormat format;
+    format.setLineHeight(160, QTextBlockFormat::ProportionalHeight); // 1.6 line height
+    format.setBottomMargin(12); // Spacing between paragraphs
+    
+    cursor.mergeBlockFormat(format);
 }
 
 void WorkspaceArea::setTitles(const QString &editorTitle, const QString &viewerTitle)
@@ -120,3 +138,6 @@ QTextBrowser *WorkspaceArea::viewer() const
     return m_viewer;
 }
 
+void WorkspaceArea::clearEditor() {
+    setEditorText(""); // Re-uses the formatting logic from setEditorText
+}
