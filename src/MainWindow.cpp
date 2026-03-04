@@ -75,6 +75,7 @@ void MainWindow::createUi()
     m_sidebar = new SidebarExplorer(m_mainSplitter);
     m_workspace = new WorkspaceArea(Qt::Horizontal, m_mainSplitter);
     m_workspace->setTitles(tr("Editor"), tr("Preview"));
+    m_workspace->setFileTitles(QStringLiteral("Untitled"));
 
     QList<int> sizes;
     sizes << 250 << 750;
@@ -256,6 +257,7 @@ void MainWindow::newFile()
     m_workspace->setEditorText(QString());
     m_workspace->editor()->document()->setModified(false);
     m_currentFilePath.clear();
+    m_workspace->setFileTitles(QStringLiteral("Untitled"));
     updatePreview();
     updateWindowTitle();
 }
@@ -320,6 +322,8 @@ void MainWindow::saveFileAs()
 
     if (saveToFile(filePath)) {
         m_currentFilePath = filePath;
+        const QFileInfo info(filePath);
+        m_workspace->setFileTitles(info.fileName());
         updateWindowTitle();
 
         if (!m_currentVaultRoot.isEmpty() &&
@@ -374,6 +378,8 @@ void MainWindow::loadFile(const QString &filePath)
     m_workspace->setEditorText(text);
     m_workspace->editor()->document()->setModified(false);
     m_currentFilePath = filePath;
+    const QFileInfo info(filePath);
+    m_workspace->setFileTitles(info.fileName());
     updatePreview();
     updateWindowTitle();
 }

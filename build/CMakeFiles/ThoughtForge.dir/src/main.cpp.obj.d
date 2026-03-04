@@ -389,7 +389,7 @@ CMakeFiles/ThoughtForge.dir/src/main.cpp.obj: \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/qvarlengtharray.h \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/qalloc.h \
  D:/Software/msys2/ucrt64/include/qt6/QtGui/qguiapplication_platform.h \
- D:/Programming/Projects/thought_forge_cpp/include/MarkdownEditor.h \
+ D:/Programming/Projects/thought_forge_cpp/include/MainWindow.h \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/QMainWindow \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qmainwindow.h \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qwidget.h \
@@ -405,7 +405,5 @@ CMakeFiles/ThoughtForge.dir/src/main.cpp.obj: \
  D:/Software/msys2/ucrt64/include/qt6/QtGui/qfontvariableaxis.h \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qsizepolicy.h \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qtabwidget.h \
- D:/Software/msys2/ucrt64/include/qt6/QtCore/QHash \
- D:/Software/msys2/ucrt64/include/qt6/QtCore/qhash.h \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/QString \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/qstring.h

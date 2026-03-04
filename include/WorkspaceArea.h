@@ -20,6 +20,7 @@ public:
     void setEditorText(const QString &text);
 
     void setTitles(const QString &editorTitle, const QString &viewerTitle);
+    void setFileTitles(const QString &fileName);
     void setProcessedMarkdown(const QString &markdown);
 
     QTextEdit *editor() const;
@@ -32,6 +33,8 @@ signals:
 private:
     QLabel *m_editorLabel;
     QLabel *m_viewerLabel;
+    QLabel *m_editorTitle;
+    QLabel *m_viewerTitle;
     QTextEdit *m_editor;
     QTextBrowser *m_viewer;
 };

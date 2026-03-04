@@ -178,29 +178,101 @@ ThoughtForge_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/ThoughtForge_autogen/mocs_compilation.cpp.s
 .PHONY : ThoughtForge_autogen/mocs_compilation.cpp.s
 
-src/MarkdownEditor.obj: src/MarkdownEditor.cpp.obj
-.PHONY : src/MarkdownEditor.obj
+src/MainWindow.obj: src/MainWindow.cpp.obj
+.PHONY : src/MainWindow.obj
 
 # target to build an object file
-src/MarkdownEditor.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj
-.PHONY : src/MarkdownEditor.cpp.obj
+src/MainWindow.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj
+.PHONY : src/MainWindow.cpp.obj
 
-src/MarkdownEditor.i: src/MarkdownEditor.cpp.i
-.PHONY : src/MarkdownEditor.i
+src/MainWindow.i: src/MainWindow.cpp.i
+.PHONY : src/MainWindow.i
 
 # target to preprocess a source file
-src/MarkdownEditor.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.i
-.PHONY : src/MarkdownEditor.cpp.i
+src/MainWindow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.i
+.PHONY : src/MainWindow.cpp.i
 
-src/MarkdownEditor.s: src/MarkdownEditor.cpp.s
-.PHONY : src/MarkdownEditor.s
+src/MainWindow.s: src/MainWindow.cpp.s
+.PHONY : src/MainWindow.s
 
 # target to generate assembly for a file
-src/MarkdownEditor.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.s
-.PHONY : src/MarkdownEditor.cpp.s
+src/MainWindow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.s
+.PHONY : src/MainWindow.cpp.s
+
+src/SidebarExplorer.obj: src/SidebarExplorer.cpp.obj
+.PHONY : src/SidebarExplorer.obj
+
+# target to build an object file
+src/SidebarExplorer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj
+.PHONY : src/SidebarExplorer.cpp.obj
+
+src/SidebarExplorer.i: src/SidebarExplorer.cpp.i
+.PHONY : src/SidebarExplorer.i
+
+# target to preprocess a source file
+src/SidebarExplorer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.i
+.PHONY : src/SidebarExplorer.cpp.i
+
+src/SidebarExplorer.s: src/SidebarExplorer.cpp.s
+.PHONY : src/SidebarExplorer.s
+
+# target to generate assembly for a file
+src/SidebarExplorer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.s
+.PHONY : src/SidebarExplorer.cpp.s
+
+src/VaultEngine.obj: src/VaultEngine.cpp.obj
+.PHONY : src/VaultEngine.obj
+
+# target to build an object file
+src/VaultEngine.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj
+.PHONY : src/VaultEngine.cpp.obj
+
+src/VaultEngine.i: src/VaultEngine.cpp.i
+.PHONY : src/VaultEngine.i
+
+# target to preprocess a source file
+src/VaultEngine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.i
+.PHONY : src/VaultEngine.cpp.i
+
+src/VaultEngine.s: src/VaultEngine.cpp.s
+.PHONY : src/VaultEngine.s
+
+# target to generate assembly for a file
+src/VaultEngine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.s
+.PHONY : src/VaultEngine.cpp.s
+
+src/WorkspaceArea.obj: src/WorkspaceArea.cpp.obj
+.PHONY : src/WorkspaceArea.obj
+
+# target to build an object file
+src/WorkspaceArea.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj
+.PHONY : src/WorkspaceArea.cpp.obj
+
+src/WorkspaceArea.i: src/WorkspaceArea.cpp.i
+.PHONY : src/WorkspaceArea.i
+
+# target to preprocess a source file
+src/WorkspaceArea.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.i
+.PHONY : src/WorkspaceArea.cpp.i
+
+src/WorkspaceArea.s: src/WorkspaceArea.cpp.s
+.PHONY : src/WorkspaceArea.s
+
+# target to generate assembly for a file
+src/WorkspaceArea.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ThoughtForge.dir\build.make CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.s
+.PHONY : src/WorkspaceArea.cpp.s
 
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
@@ -240,9 +312,18 @@ help:
 	@echo ... ThoughtForge_autogen/mocs_compilation.obj
 	@echo ... ThoughtForge_autogen/mocs_compilation.i
 	@echo ... ThoughtForge_autogen/mocs_compilation.s
-	@echo ... src/MarkdownEditor.obj
-	@echo ... src/MarkdownEditor.i
-	@echo ... src/MarkdownEditor.s
+	@echo ... src/MainWindow.obj
+	@echo ... src/MainWindow.i
+	@echo ... src/MainWindow.s
+	@echo ... src/SidebarExplorer.obj
+	@echo ... src/SidebarExplorer.i
+	@echo ... src/SidebarExplorer.s
+	@echo ... src/VaultEngine.obj
+	@echo ... src/VaultEngine.i
+	@echo ... src/VaultEngine.s
+	@echo ... src/WorkspaceArea.obj
+	@echo ... src/WorkspaceArea.i
+	@echo ... src/WorkspaceArea.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

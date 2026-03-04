@@ -328,9 +328,27 @@
 	"HEADERS" : 
 	[
 		[
-			"D:/Programming/Projects/thought_forge_cpp/include/MarkdownEditor.h",
+			"D:/Programming/Projects/thought_forge_cpp/include/MainWindow.h",
 			"MU",
-			"6YEA5652QU/moc_MarkdownEditor.cpp",
+			"6YEA5652QU/moc_MainWindow.cpp",
+			null
+		],
+		[
+			"D:/Programming/Projects/thought_forge_cpp/include/SidebarExplorer.h",
+			"MU",
+			"6YEA5652QU/moc_SidebarExplorer.cpp",
+			null
+		],
+		[
+			"D:/Programming/Projects/thought_forge_cpp/include/VaultEngine.h",
+			"MU",
+			"6YEA5652QU/moc_VaultEngine.cpp",
+			null
+		],
+		[
+			"D:/Programming/Projects/thought_forge_cpp/include/WorkspaceArea.h",
+			"MU",
+			"6YEA5652QU/moc_WorkspaceArea.cpp",
 			null
 		]
 	],
@@ -409,7 +427,22 @@
 	"SOURCES" : 
 	[
 		[
-			"D:/Programming/Projects/thought_forge_cpp/src/MarkdownEditor.cpp",
+			"D:/Programming/Projects/thought_forge_cpp/src/MainWindow.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/Programming/Projects/thought_forge_cpp/src/SidebarExplorer.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/Programming/Projects/thought_forge_cpp/src/VaultEngine.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/Programming/Projects/thought_forge_cpp/src/WorkspaceArea.cpp",
 			"MU",
 			null
 		],

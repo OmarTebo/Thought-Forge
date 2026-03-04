@@ -108,33 +108,84 @@ CMakeFiles/ThoughtForge.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ThoughtForge.dir/src/main.cpp.s"
 	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Programming\Projects\thought_forge_cpp\src\main.cpp -o CMakeFiles\ThoughtForge.dir\src\main.cpp.s
 
-CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj: CMakeFiles/ThoughtForge.dir/flags.make
-CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj: CMakeFiles/ThoughtForge.dir/includes_CXX.rsp
-CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj: D:/Programming/Projects/thought_forge_cpp/src/MarkdownEditor.cpp
-CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj: CMakeFiles/ThoughtForge.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Programming\Projects\thought_forge_cpp\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj"
-	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj -MF CMakeFiles\ThoughtForge.dir\src\MarkdownEditor.cpp.obj.d -o CMakeFiles\ThoughtForge.dir\src\MarkdownEditor.cpp.obj -c D:\Programming\Projects\thought_forge_cpp\src\MarkdownEditor.cpp
+CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj: CMakeFiles/ThoughtForge.dir/flags.make
+CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj: CMakeFiles/ThoughtForge.dir/includes_CXX.rsp
+CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj: D:/Programming/Projects/thought_forge_cpp/src/MainWindow.cpp
+CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj: CMakeFiles/ThoughtForge.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Programming\Projects\thought_forge_cpp\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj -MF CMakeFiles\ThoughtForge.dir\src\MainWindow.cpp.obj.d -o CMakeFiles\ThoughtForge.dir\src\MainWindow.cpp.obj -c D:\Programming\Projects\thought_forge_cpp\src\MainWindow.cpp
 
-CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.i"
-	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Programming\Projects\thought_forge_cpp\src\MarkdownEditor.cpp > CMakeFiles\ThoughtForge.dir\src\MarkdownEditor.cpp.i
+CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.i"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Programming\Projects\thought_forge_cpp\src\MainWindow.cpp > CMakeFiles\ThoughtForge.dir\src\MainWindow.cpp.i
 
-CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.s"
-	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Programming\Projects\thought_forge_cpp\src\MarkdownEditor.cpp -o CMakeFiles\ThoughtForge.dir\src\MarkdownEditor.cpp.s
+CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.s"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Programming\Projects\thought_forge_cpp\src\MainWindow.cpp -o CMakeFiles\ThoughtForge.dir\src\MainWindow.cpp.s
+
+CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj: CMakeFiles/ThoughtForge.dir/flags.make
+CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj: CMakeFiles/ThoughtForge.dir/includes_CXX.rsp
+CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj: D:/Programming/Projects/thought_forge_cpp/src/VaultEngine.cpp
+CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj: CMakeFiles/ThoughtForge.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Programming\Projects\thought_forge_cpp\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj -MF CMakeFiles\ThoughtForge.dir\src\VaultEngine.cpp.obj.d -o CMakeFiles\ThoughtForge.dir\src\VaultEngine.cpp.obj -c D:\Programming\Projects\thought_forge_cpp\src\VaultEngine.cpp
+
+CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.i"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Programming\Projects\thought_forge_cpp\src\VaultEngine.cpp > CMakeFiles\ThoughtForge.dir\src\VaultEngine.cpp.i
+
+CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.s"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Programming\Projects\thought_forge_cpp\src\VaultEngine.cpp -o CMakeFiles\ThoughtForge.dir\src\VaultEngine.cpp.s
+
+CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj: CMakeFiles/ThoughtForge.dir/flags.make
+CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj: CMakeFiles/ThoughtForge.dir/includes_CXX.rsp
+CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj: D:/Programming/Projects/thought_forge_cpp/src/SidebarExplorer.cpp
+CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj: CMakeFiles/ThoughtForge.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Programming\Projects\thought_forge_cpp\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj -MF CMakeFiles\ThoughtForge.dir\src\SidebarExplorer.cpp.obj.d -o CMakeFiles\ThoughtForge.dir\src\SidebarExplorer.cpp.obj -c D:\Programming\Projects\thought_forge_cpp\src\SidebarExplorer.cpp
+
+CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.i"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Programming\Projects\thought_forge_cpp\src\SidebarExplorer.cpp > CMakeFiles\ThoughtForge.dir\src\SidebarExplorer.cpp.i
+
+CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.s"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Programming\Projects\thought_forge_cpp\src\SidebarExplorer.cpp -o CMakeFiles\ThoughtForge.dir\src\SidebarExplorer.cpp.s
+
+CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj: CMakeFiles/ThoughtForge.dir/flags.make
+CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj: CMakeFiles/ThoughtForge.dir/includes_CXX.rsp
+CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj: D:/Programming/Projects/thought_forge_cpp/src/WorkspaceArea.cpp
+CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj: CMakeFiles/ThoughtForge.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Programming\Projects\thought_forge_cpp\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj -MF CMakeFiles\ThoughtForge.dir\src\WorkspaceArea.cpp.obj.d -o CMakeFiles\ThoughtForge.dir\src\WorkspaceArea.cpp.obj -c D:\Programming\Projects\thought_forge_cpp\src\WorkspaceArea.cpp
+
+CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.i"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Programming\Projects\thought_forge_cpp\src\WorkspaceArea.cpp > CMakeFiles\ThoughtForge.dir\src\WorkspaceArea.cpp.i
+
+CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.s"
+	D:\Software\msys2\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Programming\Projects\thought_forge_cpp\src\WorkspaceArea.cpp -o CMakeFiles\ThoughtForge.dir\src\WorkspaceArea.cpp.s
 
 # Object files for target ThoughtForge
 ThoughtForge_OBJECTS = \
 "CMakeFiles/ThoughtForge.dir/ThoughtForge_autogen/mocs_compilation.cpp.obj" \
 "CMakeFiles/ThoughtForge.dir/src/main.cpp.obj" \
-"CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj"
+"CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj" \
+"CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj" \
+"CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj" \
+"CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj"
 
 # External object files for target ThoughtForge
 ThoughtForge_EXTERNAL_OBJECTS =
 
 ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/ThoughtForge_autogen/mocs_compilation.cpp.obj
 ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/src/main.cpp.obj
-ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/src/MarkdownEditor.cpp.obj
+ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/src/MainWindow.cpp.obj
+ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/src/VaultEngine.cpp.obj
+ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/src/SidebarExplorer.cpp.obj
+ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/src/WorkspaceArea.cpp.obj
 ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/build.make
 ThoughtForge.exe: D:/Software/msys2/ucrt64/lib/libQt6Widgets.dll.a
 ThoughtForge.exe: D:/Software/msys2/ucrt64/lib/libQt6Gui.dll.a
@@ -143,7 +194,7 @@ ThoughtForge.exe: D:/Software/msys2/ucrt64/lib/libQt6EntryPoint.a
 ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/linkLibs.rsp
 ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/objects1.rsp
 ThoughtForge.exe: CMakeFiles/ThoughtForge.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\Programming\Projects\thought_forge_cpp\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable ThoughtForge.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\Programming\Projects\thought_forge_cpp\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable ThoughtForge.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\ThoughtForge.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

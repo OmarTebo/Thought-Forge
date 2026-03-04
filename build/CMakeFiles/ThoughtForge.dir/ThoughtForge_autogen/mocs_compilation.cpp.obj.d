@@ -1,7 +1,7 @@
 CMakeFiles/ThoughtForge.dir/ThoughtForge_autogen/mocs_compilation.cpp.obj: \
  D:\Programming\Projects\thought_forge_cpp\build\ThoughtForge_autogen\mocs_compilation.cpp \
- D:\Programming\Projects\thought_forge_cpp\build\ThoughtForge_autogen\6YEA5652QU/moc_MarkdownEditor.cpp \
- D:/Programming/Projects/thought_forge_cpp/include/MarkdownEditor.h \
+ D:\Programming\Projects\thought_forge_cpp\build\ThoughtForge_autogen\6YEA5652QU/moc_MainWindow.cpp \
+ D:/Programming/Projects/thought_forge_cpp/include/MainWindow.h \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/QMainWindow \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qmainwindow.h \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qtwidgetsglobal.h \
@@ -392,10 +392,17 @@ CMakeFiles/ThoughtForge.dir/ThoughtForge_autogen/mocs_compilation.cpp.obj: \
  D:/Software/msys2/ucrt64/include/qt6/QtGui/qcursor.h \
  D:/Software/msys2/ucrt64/include/qt6/QtGui/qbitmap.h \
  D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qtabwidget.h \
- D:/Software/msys2/ucrt64/include/qt6/QtCore/QHash \
- D:/Software/msys2/ucrt64/include/qt6/QtCore/qhash.h \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/QString \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/qstring.h \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/qtmochelpers.h \
  D:/Software/msys2/ucrt64/include/qt6/QtCore/qtmocconstants.h \
- D:/Software/msys2/ucrt64/include/qt6/QtCore/q20algorithm.h
+ D:/Software/msys2/ucrt64/include/qt6/QtCore/q20algorithm.h \
+ D:\Programming\Projects\thought_forge_cpp\build\ThoughtForge_autogen\6YEA5652QU/moc_SidebarExplorer.cpp \
+ D:/Programming/Projects/thought_forge_cpp/include/SidebarExplorer.h \
+ D:/Software/msys2/ucrt64/include/qt6/QtWidgets/QWidget \
+ D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qwidget.h \
+ D:\Programming\Projects\thought_forge_cpp\build\ThoughtForge_autogen\6YEA5652QU/moc_WorkspaceArea.cpp \
+ D:/Programming/Projects/thought_forge_cpp/include/WorkspaceArea.h \
+ D:/Software/msys2/ucrt64/include/qt6/QtWidgets/QSplitter \
+ D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qsplitter.h \
+ D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qframe.h

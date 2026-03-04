@@ -4,8 +4,14 @@ ThoughtForge_autogen/timestamp: \
 	D:/Programming/Projects/thought_forge_cpp/build/CMakeFiles/4.2.3/CMakeRCCompiler.cmake \
 	D:/Programming/Projects/thought_forge_cpp/build/CMakeFiles/4.2.3/CMakeSystem.cmake \
 	D:/Programming/Projects/thought_forge_cpp/build/ThoughtForge_autogen/moc_predefs.h \
-	D:/Programming/Projects/thought_forge_cpp/include/MarkdownEditor.h \
-	D:/Programming/Projects/thought_forge_cpp/src/MarkdownEditor.cpp \
+	D:/Programming/Projects/thought_forge_cpp/include/MainWindow.h \
+	D:/Programming/Projects/thought_forge_cpp/include/SidebarExplorer.h \
+	D:/Programming/Projects/thought_forge_cpp/include/VaultEngine.h \
+	D:/Programming/Projects/thought_forge_cpp/include/WorkspaceArea.h \
+	D:/Programming/Projects/thought_forge_cpp/src/MainWindow.cpp \
+	D:/Programming/Projects/thought_forge_cpp/src/SidebarExplorer.cpp \
+	D:/Programming/Projects/thought_forge_cpp/src/VaultEngine.cpp \
+	D:/Programming/Projects/thought_forge_cpp/src/WorkspaceArea.cpp \
 	D:/Programming/Projects/thought_forge_cpp/src/main.cpp \
 	D:/Software/msys2/ucrt64/include/_mingw.h \
 	D:/Software/msys2/ucrt64/include/_mingw_mac.h \
@@ -204,7 +210,6 @@ ThoughtForge_autogen/timestamp: \
 	D:/Software/msys2/ucrt64/include/pthread_signal.h \
 	D:/Software/msys2/ucrt64/include/pthread_time.h \
 	D:/Software/msys2/ucrt64/include/pthread_unistd.h \
-	D:/Software/msys2/ucrt64/include/qt6/QtCore/QHash \
 	D:/Software/msys2/ucrt64/include/qt6/QtCore/QString \
 	D:/Software/msys2/ucrt64/include/qt6/QtCore/q17memory.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtCore/q20functional.h \
@@ -360,8 +365,12 @@ ThoughtForge_autogen/timestamp: \
 	D:/Software/msys2/ucrt64/include/qt6/QtGui/qwindowdefs.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtGui/qwindowdefs_win.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/QMainWindow \
+	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/QSplitter \
+	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/QWidget \
+	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qframe.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qmainwindow.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qsizepolicy.h \
+	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qsplitter.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qtabwidget.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qtwidgets-config.h \
 	D:/Software/msys2/ucrt64/include/qt6/QtWidgets/qtwidgetsexports.h \
