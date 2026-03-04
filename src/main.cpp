@@ -1,5 +1,5 @@
 #include <QApplication>
-#include "MarkdownEditor.h"
+#include "MainWindow.h"
 
 int main(int argc, char *argv[])
 {
@@ -9,8 +9,8 @@ int main(int argc, char *argv[])
 
     app.setStyleSheet("QWidget { font-size: 14px; }");
 
-    MarkdownEditor win;
-    win.show();
+    MainWindow window;
+    window.show();
 
     return app.exec();
 }
