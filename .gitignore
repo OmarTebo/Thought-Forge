@@ -4,3 +4,6 @@
 # VS Code workspace settings
 /.vscode/
 
+# OpenCode cache
+.cache/
+
