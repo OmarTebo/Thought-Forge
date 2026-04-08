@@ -23,10 +23,12 @@ set(SOURCES
     src/VaultEngine.cpp
     src/SidebarExplorer.cpp
     src/WorkspaceArea.cpp
+    src/WikiLinkCompleter.cpp
     include/MainWindow.h
     include/VaultEngine.h
     include/SidebarExplorer.h
     include/WorkspaceArea.h
+    include/WikiLinkCompleter.h
 )
 
 add_executable(ThoughtForge WIN32 ${SOURCES})

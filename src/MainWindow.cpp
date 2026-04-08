@@ -223,6 +223,7 @@ void MainWindow::setVaultRoot(const QString &vaultRootPath)
     m_settings->setValue(QStringLiteral("LastOpenedFolder"), m_currentVaultRoot);
 
     m_vaultEngine->buildVaultIndex(m_currentVaultRoot);
+    m_workspace->setVaultFiles(m_vaultEngine->noteNames());
 }
 
 void MainWindow::updatePreview()

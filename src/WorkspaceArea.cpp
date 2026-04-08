@@ -1,7 +1,11 @@
 #include "WorkspaceArea.h"
 
+#include "WikiLinkCompleter.h"
+
 #include <QFont>
+#include <QKeyEvent>
 #include <QLabel>
+#include <QPoint>
 #include <QScrollBar>
 #include <QSignalBlocker>
 #include <QTextBrowser>
@@ -19,9 +23,10 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
       m_editorTitle(nullptr),
       m_viewerTitle(nullptr),
       m_editor(nullptr),
-      m_viewer(nullptr)
+      m_viewer(nullptr),
+      m_completer(nullptr)
 {
-    QFont baseFont(QStringLiteral("Segoe UI"), 11); // 11pt is approx 15px
+    QFont baseFont(QStringLiteral("Segoe UI"), 11);
     // Editor container
     auto *editorContainer = new QWidget(this);
     auto *editorLayout = new QVBoxLayout(editorContainer);
@@ -92,10 +97,20 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
     sizes << 500 << 500;
     setSizes(sizes);
 
+    m_completer = new WikiLinkCompleter(m_editor);
+    m_editor->installEventFilter(this);
+
     connect(m_editor, &QTextEdit::textChanged,
             this, &WorkspaceArea::editorTextChanged);
     connect(m_viewer, &QTextBrowser::anchorClicked,
             this, &WorkspaceArea::linkClicked);
+    connect(m_completer, &WikiLinkCompleter::linkSelected,
+            this, &WorkspaceArea::onLinkSelected);
+}
+
+WorkspaceArea::~WorkspaceArea()
+{
+    delete m_completer;
 }
 
 QString WorkspaceArea::editorText() const
@@ -202,4 +217,100 @@ void WorkspaceArea::showSplitView()
     if (QWidget *viewerContainer = widget(1)) {
         viewerContainer->show();
     }
+}
+
+void WorkspaceArea::setVaultFiles(const QList<QString> &files)
+{
+    m_completer->setVaultFiles(files);
+}
+
+void WorkspaceArea::onLinkSelected(const QString &linkText)
+{
+    QTextCursor cursor = m_editor->textCursor();
+    QString text = m_editor->toPlainText();
+    int cursorPos = cursor.position();
+
+    int bracketStart = -1;
+    for (int i = cursorPos - 1; i >= 0; --i) {
+        if (text[i] == QChar('[')) {
+            if (i > 0 && text[i - 1] == QChar('[')) {
+                bracketStart = i - 1;
+                break;
+            }
+        }
+        if (text[i] == QChar(']')) {
+            break;
+        }
+    }
+
+    if (bracketStart >= 0) {
+        cursor.setPosition(bracketStart);
+        cursor.setPosition(cursorPos, QTextCursor::KeepAnchor);
+        cursor.insertText(linkText + QStringLiteral("]]"));
+    }
+}
+
+bool WorkspaceArea::eventFilter(QObject *obj, QEvent *event)
+{
+    if (obj == m_editor && event->type() == QEvent::KeyPress) {
+        auto *keyEvent = static_cast<QKeyEvent *>(event);
+        
+        if (keyEvent->key() == Qt::Key_BracketLeft && keyEvent->modifiers() == Qt::NoModifier) {
+            QTextCursor cursor = m_editor->textCursor();
+            int pos = cursor.position();
+            QString text = m_editor->toPlainText();
+            
+            if (pos > 0 && text[pos - 1] == QChar('[')) {
+                cursor.insertText(QStringLiteral("["));
+                
+                QTextCursor checkCursor = m_editor->textCursor();
+                checkCursor.setPosition(pos - 1);
+                QRect cursorRect = m_editor->cursorRect(checkCursor);
+                QPoint popupPos = QPoint(cursorRect.left(), cursorRect.bottom() + 2);
+                m_completer->showForPosition(popupPos, QString());
+                
+                return true;
+            }
+        }
+        
+        if (m_completer->isVisible()) {
+            if (keyEvent->key() == Qt::Key_BracketRight && keyEvent->modifiers() == Qt::NoModifier) {
+                if (m_completer->isVisible() && m_completer->findChild<QListWidget*>()->count() > 0) {
+                    m_completer->findChild<QListWidget*>()->setCurrentRow(0);
+                    QString selected = m_completer->findChild<QListWidget*>()->currentItem()->data(Qt::UserRole).toString();
+                    m_completer->hide();
+                    
+                    QTextCursor cursor = m_editor->textCursor();
+                    int pos = cursor.position();
+                    QString text = m_editor->toPlainText();
+                    
+                    int bracketStart = -1;
+                    for (int i = pos - 1; i >= 0; --i) {
+                        if (text[i] == QChar('[')) {
+                            if (i > 0 && text[i - 1] == QChar('[')) {
+                                bracketStart = i - 1;
+                                break;
+                            }
+                        }
+                        if (text[i] == QChar(']')) {
+                            break;
+                        }
+                    }
+                    
+                    if (bracketStart >= 0) {
+                        cursor.setPosition(bracketStart);
+                        cursor.setPosition(pos, QTextCursor::KeepAnchor);
+                        cursor.insertText(QStringLiteral("[[") + selected + QStringLiteral("]]"));
+                    }
+                    return true;
+                }
+            }
+            
+            if (keyEvent->key() == Qt::Key_Escape) {
+                m_completer->hide();
+                return true;
+            }
+        }
+    }
+    return QSplitter::eventFilter(obj, event);
 }

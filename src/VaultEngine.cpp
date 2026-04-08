@@ -122,3 +122,17 @@ QString VaultEngine::processObsidianLinks(const QString &rawText) const
     return text;
 }
 
+QList<QString> VaultEngine::noteNames() const
+{
+    QList<QString> names;
+    for (auto it = m_vaultIndex.begin(); it != m_vaultIndex.end(); ++it) {
+        QString path = it.value();
+        if (path.endsWith(QStringLiteral(".md"), Qt::CaseInsensitive)) {
+            QFileInfo info(path);
+            names.append(info.completeBaseName());
+        }
+    }
+    names.sort(Qt::CaseInsensitive);
+    return names;
+}
+

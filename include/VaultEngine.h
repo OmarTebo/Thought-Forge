@@ -2,6 +2,7 @@
 #define VAULTENGINE_H
 
 #include <QHash>
+#include <QList>
 #include <QString>
 
 class VaultEngine
@@ -11,6 +12,7 @@ public:
 
     void buildVaultIndex(const QString &vaultRoot);
     QString processObsidianLinks(const QString &rawText) const;
+    QList<QString> noteNames() const;
 
 private:
     QHash<QString, QString> m_vaultIndex;
