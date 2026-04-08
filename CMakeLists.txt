@@ -7,8 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Enable Qt's auto-generation tools
 set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC OFF)
+set(CMAKE_AUTORCC OFF)
 
 # Tell CMake where MSYS2 Qt6 is
 set(CMAKE_PREFIX_PATH "D:/Software/msys2/ucrt64")

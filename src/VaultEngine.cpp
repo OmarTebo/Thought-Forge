@@ -10,6 +10,11 @@ void VaultEngine::buildVaultIndex(const QString &vaultRoot)
 {
     m_vaultIndex.clear();
 
+    QDir vaultDir(vaultRoot);
+    if (!vaultDir.exists()) {
+        return;
+    }
+
     QDirIterator it(vaultRoot,
                     QDir::Files | QDir::NoSymLinks,
                     QDirIterator::Subdirectories);
@@ -62,7 +67,7 @@ QString VaultEngine::processObsidianLinks(const QString &rawText) const
             lastPos = end;
         }
 
-        if (lastPos > 0) {
+        if (!result.isEmpty()) {
             result += text.mid(lastPos);
             text = result;
         }
@@ -108,7 +113,7 @@ QString VaultEngine::processObsidianLinks(const QString &rawText) const
             lastPos = end;
         }
 
-        if (lastPos > 0) {
+        if (!result.isEmpty()) {
             result += text.mid(lastPos);
             text = result;
         }

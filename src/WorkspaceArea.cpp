@@ -61,11 +61,16 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
     // Typography and padding for viewer
     m_viewer->document()->setDefaultStyleSheet(
         "body { font-family: 'Segoe UI', sans-serif; font-size: 11pt; color: #dcddde; }"
-        "p, li { line-height: 1.6; margin-top: 8px; margin-bottom: 8px; }"
-        "h1 { font-size: 1.8em; color: #ffffff; margin-top: 18px; margin-bottom: 8px; font-weight: bold; }"
-        "h2 { font-size: 1.5em; color: #ffffff; margin-top: 16px; margin-bottom: 8px; font-weight: bold; }"
-        "h3 { font-size: 1.2em; color: #ffffff; margin-top: 14px; margin-bottom: 6px; font-weight: bold; }"
+        "p { margin-top: 0px; margin-bottom: 12px; }"
+        "li { margin-bottom: 4px; }"
+        "h1 { font-size: 1.8em; color: #ffffff; margin-top: 24px; margin-bottom: 12px; font-weight: bold; }"
+        "h2 { font-size: 1.5em; color: #ffffff; margin-top: 20px; margin-bottom: 10px; font-weight: bold; }"
+        "h3 { font-size: 1.2em; color: #ffffff; margin-top: 16px; margin-bottom: 8px; font-weight: bold; }"
         "a { color: #58a6ff; text-decoration: none; }"
+        "blockquote { margin-left: 16px; padding-left: 12px; border-left: 3px solid #444; color: #999; }"
+        "code { font-family: 'Consolas', 'Courier New', monospace; background: #2d2d2d; padding: 2px 4px; border-radius: 3px; }"
+        "pre { background: #2d2d2d; padding: 12px; border-radius: 4px; overflow-x: auto; }"
+        "pre code { background: none; padding: 0; }"
     );
     m_viewer->setStyleSheet(QStringLiteral("QTextBrowser { padding: 10px; border: none; }"));
 
@@ -135,28 +140,16 @@ void WorkspaceArea::setFileTitles(const QString &fileName)
 void WorkspaceArea::setProcessedMarkdown(const QString &markdown)
 {
     QScrollBar *bar = m_viewer->verticalScrollBar();
+    bool atBottom = (bar->value() >= bar->maximum());
     int value = bar->value();
 
-    // 1. Parse the Markdown
     m_viewer->setMarkdown(markdown);
 
-    // 2. Fix Qt's hardcoded 0px paragraph margins
-    QTextDocument *doc = m_viewer->document();
-    for (QTextBlock block = doc->begin(); block != doc->end(); block = block.next()) {
-        QTextBlockFormat fmt = block.blockFormat();
-
-        // headingLevel() == 0 means it is a standard paragraph or list item, NOT an H1/H2/H3
-        if (fmt.headingLevel() == 0) {
-            fmt.setBottomMargin(12); // Obsidian-style paragraph spacing
-            fmt.setLineHeight(150, QTextBlockFormat::ProportionalHeight); // 1.5x Line Height
-
-            QTextCursor cursor(block);
-            cursor.setBlockFormat(fmt);
-        }
+    if (atBottom) {
+        bar->setValue(bar->maximum());
+    } else {
+        bar->setValue(value);
     }
-
-    // 3. Restore scroll position
-    bar->setValue(value);
 }
 
 QTextEdit *WorkspaceArea::editor() const
