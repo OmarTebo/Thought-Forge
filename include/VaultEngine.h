@@ -12,9 +12,11 @@ public:
 
     void buildVaultIndex(const QString &vaultRoot);
     QString processObsidianLinks(const QString &rawText) const;
+    QString processLatexMath(const QString &text) const;
     QList<QString> noteNames() const;
 
 private:
+    QString convertLatexToHtml(const QString &latex, bool isBlock) const;
     QHash<QString, QString> m_vaultIndex;
 };
 

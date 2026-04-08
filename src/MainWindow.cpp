@@ -229,8 +229,9 @@ void MainWindow::setVaultRoot(const QString &vaultRootPath)
 void MainWindow::updatePreview()
 {
     const QString rawText = m_workspace->editorText();
-    const QString processed = m_vaultEngine->processObsidianLinks(rawText);
-    m_workspace->setProcessedMarkdown(processed);
+    const QString withLinks = m_vaultEngine->processObsidianLinks(rawText);
+    const QString withMath = m_vaultEngine->processLatexMath(withLinks);
+    m_workspace->setProcessedMarkdown(withMath);
 }
 
 void MainWindow::updateWindowTitle()

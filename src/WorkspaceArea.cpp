@@ -83,6 +83,8 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
         "table th, table td { border: 1px solid #444; padding: 8px; text-align: left; }"
         "table th { background: #2d2d2d; }"
         "img { max-width: 100%; border-radius: 4px; }"
+        "pre.math-block { background: #1a1a2e; border: 1px solid #333; border-radius: 6px; padding: 16px 20px; margin: 16px 0; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'XITS Math', serif; font-size: 1.1em; color: #e0e0e0; }"
+        "code.math-inline { background: #2d2d4d; padding: 2px 6px; border-radius: 4px; font-family: 'Cambria Math', 'STIX Two Math', 'XITS Math', serif; color: #a0a0ff; }"
     );
     m_viewer->setStyleSheet(QStringLiteral("QTextBrowser { padding: 24px 32px; border: none; background: #1e1e1e; }"));
 
@@ -97,13 +99,15 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
     sizes << 500 << 500;
     setSizes(sizes);
 
-    // WikiLinkCompleter disabled for debugging
-    m_completer = nullptr;
+    m_completer = new WikiLinkCompleter(nullptr);
+    m_editor->installEventFilter(this);
 
     connect(m_editor, &QTextEdit::textChanged,
             this, &WorkspaceArea::editorTextChanged);
     connect(m_viewer, &QTextBrowser::anchorClicked,
             this, &WorkspaceArea::linkClicked);
+    connect(m_completer, &WikiLinkCompleter::linkSelected,
+            this, &WorkspaceArea::onLinkSelected);
 }
 
 WorkspaceArea::~WorkspaceArea()
