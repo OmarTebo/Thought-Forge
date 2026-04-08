@@ -5,9 +5,8 @@
 #include <QList>
 #include <QListWidget>
 #include <QString>
+#include <QTextEdit>
 #include <QWidget>
-
-class QTextEdit;
 
 class WikiLinkCompleter : public QFrame
 {

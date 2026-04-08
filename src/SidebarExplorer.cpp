@@ -25,10 +25,6 @@ SidebarExplorer::SidebarExplorer(QSettings *settings, QWidget *parent)
     m_sortCombo->addItem(QStringLiteral("Mod Date (Newest)"));
     m_sortCombo->addItem(QStringLiteral("Mod Date (Oldest)"));
     
-    int savedSort = m_settings->value(QStringLiteral("ExplorerSortMode"), 0).toInt();
-    m_sortCombo->setCurrentIndex(savedSort);
-    handleSortModeChanged(savedSort);
-    
     layout->addWidget(m_sortCombo);
 
     m_fileModel = new QFileSystemModel(this);
@@ -48,6 +44,10 @@ SidebarExplorer::SidebarExplorer(QSettings *settings, QWidget *parent)
     m_treeView->hideColumn(2);
     m_treeView->hideColumn(3);
     layout->addWidget(m_treeView);
+
+    int savedSort = m_settings->value(QStringLiteral("ExplorerSortMode"), 0).toInt();
+    m_sortCombo->setCurrentIndex(savedSort);
+    handleSortModeChanged(savedSort);
 
     connect(m_treeView, &QTreeView::clicked,
             this, &SidebarExplorer::handleItemClicked);

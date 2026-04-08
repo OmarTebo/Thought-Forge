@@ -9,8 +9,11 @@ WikiLinkCompleter::WikiLinkCompleter(QWidget *parent)
     : QFrame(parent),
       m_editor(nullptr)
 {
-    setWindowFlags(Qt::Popup | Qt::FramelessWindowHint);
-    Q_UNUSED(parent);
+    setWindowFlags(Qt::Tool | Qt::FramelessWindowHint);
+    setAttribute(Qt::WA_DeleteOnClose);
+    setFocusPolicy(Qt::NoFocus);
+    setMinimumWidth(200);
+    setMaximumWidth(300);
     setAttribute(Qt::WA_DeleteOnClose);
     setFocusPolicy(Qt::NoFocus);
 
