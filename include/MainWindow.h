@@ -1,12 +1,15 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <QList>
 #include <QMainWindow>
 #include <QString>
+#include <QVector>
 
 class QCloseEvent;
 class QAction;
 class QSettings;
+class QToolBar;
 class QSplitter;
 class QUrl;
 
@@ -53,6 +56,11 @@ private slots:
     void onEditorTextChanged();
     void handleLinkClicked(const QUrl &link);
 
+    // Navigation
+    void navigateBack();
+    void navigateForward();
+    void updateNavigationButtons();
+
 private:
     void createUi();
     void createMenus();
@@ -61,6 +69,7 @@ private:
     bool maybeSave();
     bool saveToFile(const QString &filePath);
     void loadFile(const QString &filePath);
+    void internalLoadFile(const QString &filePath);
 
     void loadInitialVault();
     void setVaultRoot(const QString &vaultRootPath);
@@ -77,6 +86,10 @@ private:
     QString m_currentFilePath;
     QString m_currentVaultRoot;
     bool m_explorerVisible;
+
+    // Navigation history
+    QVector<QString> m_navHistory;
+    int m_navIndex;
 
     // Actions
     QAction *m_actionNew;
@@ -97,6 +110,9 @@ private:
     QAction *m_actionSplitView;
     QAction *m_actionSwitchSplitOrientation;
     QAction *m_actionToggleExplorer;
+
+    QAction *m_actionBack;
+    QAction *m_actionForward;
 };
 
 #endif // MAINWINDOW_H

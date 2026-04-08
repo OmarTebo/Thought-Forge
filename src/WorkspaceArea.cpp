@@ -58,21 +58,28 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
     m_viewer->setOpenLinks(false);
     m_viewer->setFont(baseFont);
 
-    // Typography and padding for viewer
+    // Typography and padding for viewer (Obsidian-style)
     m_viewer->document()->setDefaultStyleSheet(
-        "body { font-family: 'Segoe UI', sans-serif; font-size: 11pt; color: #dcddde; }"
-        "p { margin-top: 0px; margin-bottom: 12px; }"
+        "body { font-family: 'Segoe UI', sans-serif; font-size: 11pt; color: #dcddde; line-height: 1.6; }"
+        "p { margin-top: 0; margin-bottom: 8px; }"
         "li { margin-bottom: 4px; }"
-        "h1 { font-size: 1.8em; color: #ffffff; margin-top: 24px; margin-bottom: 12px; font-weight: bold; }"
-        "h2 { font-size: 1.5em; color: #ffffff; margin-top: 20px; margin-bottom: 10px; font-weight: bold; }"
-        "h3 { font-size: 1.2em; color: #ffffff; margin-top: 16px; margin-bottom: 8px; font-weight: bold; }"
+        "h1 { font-size: 1.8em; color: #ffffff; margin-top: 32px; margin-bottom: 16px; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 8px; }"
+        "h2 { font-size: 1.5em; color: #ffffff; margin-top: 28px; margin-bottom: 12px; font-weight: bold; }"
+        "h3 { font-size: 1.2em; color: #ffffff; margin-top: 24px; margin-bottom: 10px; font-weight: bold; }"
+        "h4, h5, h6 { color: #ffffff; margin-top: 20px; margin-bottom: 8px; font-weight: bold; }"
         "a { color: #58a6ff; text-decoration: none; }"
-        "blockquote { margin-left: 16px; padding-left: 12px; border-left: 3px solid #444; color: #999; }"
-        "code { font-family: 'Consolas', 'Courier New', monospace; background: #2d2d2d; padding: 2px 4px; border-radius: 3px; }"
-        "pre { background: #2d2d2d; padding: 12px; border-radius: 4px; overflow-x: auto; }"
+        "a:hover { text-decoration: underline; }"
+        "blockquote { margin: 16px 0; padding: 0 16px; border-left: 3px solid #444; color: #999; }"
+        "code { font-family: 'Consolas', 'Courier New', monospace; background: #2d2d2d; padding: 2px 4px; border-radius: 3px; font-size: 0.9em; }"
+        "pre { background: #2d2d2d; padding: 16px; border-radius: 4px; overflow-x: auto; margin: 12px 0; }"
         "pre code { background: none; padding: 0; }"
+        "hr { border: none; border-top: 1px solid #333; margin: 24px 0; }"
+        "table { border-collapse: collapse; width: 100%; margin: 12px 0; }"
+        "table th, table td { border: 1px solid #444; padding: 8px; text-align: left; }"
+        "table th { background: #2d2d2d; }"
+        "img { max-width: 100%; border-radius: 4px; }"
     );
-    m_viewer->setStyleSheet(QStringLiteral("QTextBrowser { padding: 10px; border: none; }"));
+    m_viewer->setStyleSheet(QStringLiteral("QTextBrowser { padding: 24px 32px; border: none; background: #1e1e1e; }"));
 
     viewerLayout->addWidget(m_viewerLabel);
     viewerLayout->addWidget(m_viewerTitle);
@@ -108,8 +115,8 @@ void WorkspaceArea::setEditorText(const QString &text)
     cursor.beginEditBlock();
 
     QTextBlockFormat fmt;
-    fmt.setLineHeight(140, QTextBlockFormat::ProportionalHeight);
-    fmt.setBottomMargin(12);
+    fmt.setLineHeight(120, QTextBlockFormat::ProportionalHeight);
+    fmt.setBottomMargin(4);
 
     // 3. Apply the format (now lightning fast because signals and rendering are paused)
     QTextDocument *doc = m_editor->document();

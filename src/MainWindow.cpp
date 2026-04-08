@@ -23,6 +23,7 @@
 #include <QTextEdit>
 #include <QTextStream>
 #include <QStringConverter>
+#include <QToolBar>
 #include <QUrl>
 
 MainWindow::MainWindow(QWidget *parent)
@@ -35,6 +36,7 @@ MainWindow::MainWindow(QWidget *parent)
                                QStringLiteral("ThoughtForge"),
                                this)),
       m_explorerVisible(true),
+      m_navIndex(-1),
       m_actionNew(nullptr),
       m_actionOpen(nullptr),
       m_actionSave(nullptr),
@@ -50,7 +52,9 @@ MainWindow::MainWindow(QWidget *parent)
       m_actionViewerOnly(nullptr),
       m_actionSplitView(nullptr),
       m_actionSwitchSplitOrientation(nullptr),
-      m_actionToggleExplorer(nullptr)
+      m_actionToggleExplorer(nullptr),
+      m_actionBack(nullptr),
+      m_actionForward(nullptr)
 {
     setMinimumSize(1000, 600);
 
@@ -60,6 +64,7 @@ MainWindow::MainWindow(QWidget *parent)
     loadInitialVault();
     updatePreview();
     updateWindowTitle();
+    updateNavigationButtons();
 }
 
 MainWindow::~MainWindow()
@@ -80,6 +85,18 @@ void MainWindow::createUi()
     QList<int> sizes;
     sizes << 250 << 750;
     m_mainSplitter->setSizes(sizes);
+
+    QToolBar *navBar = addToolBar(tr("Navigation"));
+    navBar->setMovable(false);
+    navBar->setIconSize(QSize(20, 20));
+
+    m_actionBack = navBar->addAction(tr("<- Back"));
+    m_actionBack->setShortcut(QKeySequence(Qt::ALT | Qt::Key_Left));
+    m_actionBack->setEnabled(false);
+
+    m_actionForward = navBar->addAction(tr("Forward ->"));
+    m_actionForward->setShortcut(QKeySequence(Qt::ALT | Qt::Key_Right));
+    m_actionForward->setEnabled(false);
 }
 
 void MainWindow::createMenus()
@@ -183,6 +200,10 @@ void MainWindow::createConnections()
             this, &MainWindow::onEditorTextChanged);
     connect(m_workspace, &WorkspaceArea::linkClicked,
             this, &MainWindow::handleLinkClicked);
+
+    // Navigation
+    connect(m_actionBack, &QAction::triggered, this, &MainWindow::navigateBack);
+    connect(m_actionForward, &QAction::triggered, this, &MainWindow::navigateForward);
 }
 
 void MainWindow::loadInitialVault()
@@ -292,7 +313,9 @@ void MainWindow::saveFile()
         return;
     }
 
-    saveToFile(m_currentFilePath);
+    if (saveToFile(m_currentFilePath)) {
+        updateWindowTitle();
+    }
 }
 
 void MainWindow::saveFileAs()
@@ -357,6 +380,26 @@ bool MainWindow::saveToFile(const QString &filePath)
 }
 
 void MainWindow::loadFile(const QString &filePath)
+{
+    if (filePath.isEmpty()) {
+        return;
+    }
+
+    if (!m_currentFilePath.isEmpty()) {
+        m_navHistory.resize(m_navIndex + 1);
+        m_navHistory.append(m_currentFilePath);
+        m_navIndex = m_navHistory.size() - 1;
+    } else {
+        m_navHistory.clear();
+        m_navHistory.append(filePath);
+        m_navIndex = 0;
+    }
+    updateNavigationButtons();
+
+    internalLoadFile(filePath);
+}
+
+void MainWindow::internalLoadFile(const QString &filePath)
 {
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -474,6 +517,30 @@ void MainWindow::onFileSelected(const QString &filePath)
     }
 
     loadFile(filePath);
+}
+
+void MainWindow::navigateBack()
+{
+    if (m_navIndex > 0) {
+        m_navIndex--;
+        internalLoadFile(m_navHistory.at(m_navIndex));
+        updateNavigationButtons();
+    }
+}
+
+void MainWindow::navigateForward()
+{
+    if (m_navIndex < m_navHistory.size() - 1) {
+        m_navIndex++;
+        internalLoadFile(m_navHistory.at(m_navIndex));
+        updateNavigationButtons();
+    }
+}
+
+void MainWindow::updateNavigationButtons()
+{
+    m_actionBack->setEnabled(m_navIndex > 0);
+    m_actionForward->setEnabled(m_navIndex < m_navHistory.size() - 1);
 }
 
 void MainWindow::onEditorTextChanged()
