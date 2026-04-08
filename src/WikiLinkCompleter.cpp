@@ -5,10 +5,12 @@
 #include <QTextEdit>
 #include <QVBoxLayout>
 
-WikiLinkCompleter::WikiLinkCompleter(QTextEdit *parent)
-    : QFrame(parent, Qt::Popup | Qt::FramelessWindowHint),
-      m_editor(parent)
+WikiLinkCompleter::WikiLinkCompleter(QWidget *parent)
+    : QFrame(parent),
+      m_editor(nullptr)
 {
+    setWindowFlags(Qt::Popup | Qt::FramelessWindowHint);
+    Q_UNUSED(parent);
     setAttribute(Qt::WA_DeleteOnClose);
     setFocusPolicy(Qt::NoFocus);
 

@@ -97,7 +97,7 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
     sizes << 500 << 500;
     setSizes(sizes);
 
-    m_completer = new WikiLinkCompleter(m_editor);
+    m_completer = new WikiLinkCompleter(nullptr);
     m_editor->installEventFilter(this);
 
     connect(m_editor, &QTextEdit::textChanged,
@@ -110,7 +110,7 @@ WorkspaceArea::WorkspaceArea(Qt::Orientation orientation, QWidget *parent)
 
 WorkspaceArea::~WorkspaceArea()
 {
-    delete m_completer;
+    // m_completer is child of m_editor, Qt handles deletion
 }
 
 QString WorkspaceArea::editorText() const

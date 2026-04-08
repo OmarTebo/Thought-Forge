@@ -14,7 +14,7 @@ class WikiLinkCompleter : public QFrame
     Q_OBJECT
 
 public:
-    explicit WikiLinkCompleter(QTextEdit *parent = nullptr);
+    explicit WikiLinkCompleter(QWidget *parent = nullptr);
     ~WikiLinkCompleter();
 
     void setVaultFiles(const QList<QString> &files);
