@@ -53,17 +53,16 @@ QString VaultEngine::processObsidianLinks(const QString &rawText) const
             int end = match.capturedEnd(0);
             QString inner = match.captured(1).trimmed();
 
+            result += text.mid(lastPos, start - lastPos);
+
             const QString targetPath = m_vaultIndex.value(inner);
             if (targetPath.isEmpty()) {
-                continue;
+                result += match.captured(0);
+            } else {
+                const QUrl url = QUrl::fromLocalFile(targetPath);
+                const QString urlString = url.toString().replace(QStringLiteral(" "), QStringLiteral("%20"));
+                result += QStringLiteral("![%1](%2)").arg(inner, urlString);
             }
-
-            const QUrl url = QUrl::fromLocalFile(targetPath);
-            const QString urlString = url.toString().replace(QStringLiteral(" "), QStringLiteral("%20"));
-            const QString markdownImage = QStringLiteral("![%1](%2)").arg(inner, urlString);
-
-            result += text.mid(lastPos, start - lastPos);
-            result += markdownImage;
             lastPos = end;
         }
 
@@ -87,6 +86,8 @@ QString VaultEngine::processObsidianLinks(const QString &rawText) const
             int end = match.capturedEnd(0);
             QString inner = match.captured(1).trimmed();
 
+            result += text.mid(lastPos, start - lastPos);
+
             QString targetName;
             QString alias;
 
@@ -101,15 +102,12 @@ QString VaultEngine::processObsidianLinks(const QString &rawText) const
 
             const QString targetPath = m_vaultIndex.value(targetName);
             if (targetPath.isEmpty()) {
-                continue;
+                result += match.captured(0);
+            } else {
+                const QUrl url = QUrl::fromLocalFile(targetPath);
+                const QString urlString = url.toString().replace(QStringLiteral(" "), QStringLiteral("%20"));
+                result += QStringLiteral("[%1](%2)").arg(alias, urlString);
             }
-
-            const QUrl url = QUrl::fromLocalFile(targetPath);
-            const QString urlString = url.toString().replace(QStringLiteral(" "), QStringLiteral("%20"));
-            const QString markdownLink = QStringLiteral("[%1](%2)").arg(alias, urlString);
-
-            result += text.mid(lastPos, start - lastPos);
-            result += markdownLink;
             lastPos = end;
         }
 
