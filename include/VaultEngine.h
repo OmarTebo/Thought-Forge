@@ -16,7 +16,7 @@ public:
     QList<QString> noteNames() const;
 
 private:
-    QString convertLatexToHtml(const QString &latex, bool isBlock) const;
+    QString convertLatexToQtHtml(const QString &latex) const;
     QHash<QString, QString> m_vaultIndex;
 };
 

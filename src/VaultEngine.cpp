@@ -154,8 +154,10 @@ QString VaultEngine::processLatexMath(const QString &text) const
             
             out += result.mid(lastPos, start - lastPos);
             
-            QString html = convertLatexToHtml(math, true);
-            out += QStringLiteral("<pre style=\"background:#1a1a2e;border:1px solid #333;border-radius:6px;padding:16px 20px;margin:16px 0;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:1.1em;color:#e0e0e0;\">") + html + QStringLiteral("</pre>");
+            // Use Qt's HTML with styled div
+            out += QStringLiteral("<div style=\"background:#1e1e2e;border:1px solid #3d3d5c;border-radius:6px;padding:12px 16px;margin:12px 0;text-align:center;font-family:'Segoe UI Symbol','Segoe UI',sans-serif;font-size:12pt;color:#e0e0e0;\">") 
+                + convertLatexToQtHtml(math) 
+                + QStringLiteral("</div>");
             
             lastPos = end;
         }
@@ -182,8 +184,10 @@ QString VaultEngine::processLatexMath(const QString &text) const
             
             out += result.mid(lastPos, start - lastPos);
             
-            QString html = convertLatexToHtml(math, false);
-            out += QStringLiteral("<code style=\"background:#2d2d4d;padding:2px 6px;border-radius:4px;font-family:'Cambria Math','STIX Two Math',serif;color:#a0a0ff;\">") + html + QStringLiteral("</code>");
+            // Inline styled span
+            out += QStringLiteral("<span style=\"background:#2d2d4d;padding:1px 6px;border-radius:3px;font-family:'Segoe UI Symbol','Segoe UI',sans-serif;color:#a0a0ff;\">") 
+                + convertLatexToQtHtml(math) 
+                + QStringLiteral("</span>");
             
             lastPos = end;
         }
@@ -197,112 +201,150 @@ QString VaultEngine::processLatexMath(const QString &text) const
     return result;
 }
 
-QString VaultEngine::convertLatexToHtml(const QString &latex, bool isBlock) const
+QString VaultEngine::convertLatexToQtHtml(const QString &latex) const
 {
     QString result = latex;
     
+    // Superscripts with <sup>
+    {
+        QRegularExpression supRegex(QStringLiteral(R"(\^{([^}]+)})"));
+        result.replace(supRegex, QStringLiteral("<sup>\\1</sup>"));
+    }
+    
+    // Subscripts with <sub>
+    {
+        QRegularExpression subRegex(QStringLiteral(R"(\_{([^}]+)})"));
+        result.replace(subRegex, QStringLiteral("<sub>\\1</sub>"));
+    }
+    
     // Common Greek letters
-    result.replace(QStringLiteral(R"(\alpha)"), QStringLiteral("α"));
-    result.replace(QStringLiteral(R"(\beta)"), QStringLiteral("β"));
-    result.replace(QStringLiteral(R"(\gamma)"), QStringLiteral("γ"));
-    result.replace(QStringLiteral(R"(\delta)"), QStringLiteral("δ"));
-    result.replace(QStringLiteral(R"(\epsilon)"), QStringLiteral("ε"));
-    result.replace(QStringLiteral(R"(\zeta)"), QStringLiteral("ζ"));
-    result.replace(QStringLiteral(R"(\eta)"), QStringLiteral("η"));
-    result.replace(QStringLiteral(R"(\theta)"), QStringLiteral("θ"));
-    result.replace(QStringLiteral(R"(\iota)"), QStringLiteral("ι"));
-    result.replace(QStringLiteral(R"(\kappa)"), QStringLiteral("κ"));
-    result.replace(QStringLiteral(R"(\lambda)"), QStringLiteral("λ"));
-    result.replace(QStringLiteral(R"(\mu)"), QStringLiteral("μ"));
-    result.replace(QStringLiteral(R"(\nu)"), QStringLiteral("ν"));
-    result.replace(QStringLiteral(R"(\xi)"), QStringLiteral("ξ"));
-    result.replace(QStringLiteral(R"(\pi)"), QStringLiteral("π"));
-    result.replace(QStringLiteral(R"(\rho)"), QStringLiteral("ρ"));
-    result.replace(QStringLiteral(R"(\sigma)"), QStringLiteral("σ"));
-    result.replace(QStringLiteral(R"(\tau)"), QStringLiteral("τ"));
-    result.replace(QStringLiteral(R"(\upsilon)"), QStringLiteral("υ"));
-    result.replace(QStringLiteral(R"(\phi)"), QStringLiteral("φ"));
-    result.replace(QStringLiteral(R"(\chi)"), QStringLiteral("χ"));
-    result.replace(QStringLiteral(R"(\psi)"), QStringLiteral("ψ"));
-    result.replace(QStringLiteral(R"(\omega)"), QStringLiteral("ω"));
-    result.replace(QStringLiteral(R"(\Gamma)"), QStringLiteral("Γ"));
-    result.replace(QStringLiteral(R"(\Delta)"), QStringLiteral("Δ"));
-    result.replace(QStringLiteral(R"(\Theta)"), QStringLiteral("Θ"));
-    result.replace(QStringLiteral(R"(\Lambda)"), QStringLiteral("Λ"));
-    result.replace(QStringLiteral(R"(\Xi)"), QStringLiteral("Ξ"));
-    result.replace(QStringLiteral(R"(\Pi)"), QStringLiteral("Π"));
-    result.replace(QStringLiteral(R"(\Sigma)"), QStringLiteral("Σ"));
-    result.replace(QStringLiteral(R"(\Phi)"), QStringLiteral("Φ"));
-    result.replace(QStringLiteral(R"(\Psi)"), QStringLiteral("Ψ"));
-    result.replace(QStringLiteral(R"(\Omega)"), QStringLiteral("Ω"));
+    result.replace(QStringLiteral("\\alpha"), QStringLiteral("α"));
+    result.replace(QStringLiteral("\\beta"), QStringLiteral("β"));
+    result.replace(QStringLiteral("\\gamma"), QStringLiteral("γ"));
+    result.replace(QStringLiteral("\\delta"), QStringLiteral("δ"));
+    result.replace(QStringLiteral("\\epsilon"), QStringLiteral("ε"));
+    result.replace(QStringLiteral("\\varepsilon"), QStringLiteral("ε"));
+    result.replace(QStringLiteral("\\zeta"), QStringLiteral("ζ"));
+    result.replace(QStringLiteral("\\eta"), QStringLiteral("η"));
+    result.replace(QStringLiteral("\\theta"), QStringLiteral("θ"));
+    result.replace(QStringLiteral("\\iota"), QStringLiteral("ι"));
+    result.replace(QStringLiteral("\\kappa"), QStringLiteral("κ"));
+    result.replace(QStringLiteral("\\lambda"), QStringLiteral("λ"));
+    result.replace(QStringLiteral("\\mu"), QStringLiteral("μ"));
+    result.replace(QStringLiteral("\\nu"), QStringLiteral("ν"));
+    result.replace(QStringLiteral("\\xi"), QStringLiteral("ξ"));
+    result.replace(QStringLiteral("\\pi"), QStringLiteral("π"));
+    result.replace(QStringLiteral("\\rho"), QStringLiteral("ρ"));
+    result.replace(QStringLiteral("\\sigma"), QStringLiteral("σ"));
+    result.replace(QStringLiteral("\\tau"), QStringLiteral("τ"));
+    result.replace(QStringLiteral("\\upsilon"), QStringLiteral("υ"));
+    result.replace(QStringLiteral("\\phi"), QStringLiteral("φ"));
+    result.replace(QStringLiteral("\\varphi"), QStringLiteral("φ"));
+    result.replace(QStringLiteral("\\chi"), QStringLiteral("χ"));
+    result.replace(QStringLiteral("\\psi"), QStringLiteral("ψ"));
+    result.replace(QStringLiteral("\\omega"), QStringLiteral("ω"));
+    result.replace(QStringLiteral("\\Gamma"), QStringLiteral("Γ"));
+    result.replace(QStringLiteral("\\Delta"), QStringLiteral("Δ"));
+    result.replace(QStringLiteral("\\Theta"), QStringLiteral("Θ"));
+    result.replace(QStringLiteral("\\Lambda"), QStringLiteral("Λ"));
+    result.replace(QStringLiteral("\\Xi"), QStringLiteral("Ξ"));
+    result.replace(QStringLiteral("\\Pi"), QStringLiteral("Π"));
+    result.replace(QStringLiteral("\\Sigma"), QStringLiteral("Σ"));
+    result.replace(QStringLiteral("\\Phi"), QStringLiteral("Φ"));
+    result.replace(QStringLiteral("\\Psi"), QStringLiteral("Ψ"));
+    result.replace(QStringLiteral("\\Omega"), QStringLiteral("Ω"));
     
     // Common symbols
-    result.replace(QStringLiteral(R"(\infty)"), QStringLiteral("∞"));
-    result.replace(QStringLiteral(R"(\pm)"), QStringLiteral("±"));
-    result.replace(QStringLiteral(R"(\mp)"), QStringLiteral("∓"));
-    result.replace(QStringLiteral(R"(\times)"), QStringLiteral("×"));
-    result.replace(QStringLiteral(R"(\div)"), QStringLiteral("÷"));
-    result.replace(QStringLiteral(R"(\cdot)"), QStringLiteral("·"));
-    result.replace(QStringLiteral(R"(\leq)"), QStringLiteral("≤"));
-    result.replace(QStringLiteral(R"(\geq)"), QStringLiteral("≥"));
-    result.replace(QStringLiteral(R"(\neq)"), QStringLiteral("≠"));
-    result.replace(QStringLiteral(R"(\approx)"), QStringLiteral("≈"));
-    result.replace(QStringLiteral(R"(\equiv)"), QStringLiteral("≡"));
-    result.replace(QStringLiteral(R"(\propto)"), QStringLiteral("∝"));
-    result.replace(QStringLiteral(R"(\partial)"), QStringLiteral("∂"));
-    result.replace(QStringLiteral(R"(\nabla)"), QStringLiteral("∇"));
-    result.replace(QStringLiteral(R"(\sum)"), QStringLiteral("∑"));
-    result.replace(QStringLiteral(R"(\prod)"), QStringLiteral("∏"));
-    result.replace(QStringLiteral(R"(\int)"), QStringLiteral("∫"));
-    result.replace(QStringLiteral(R"(\oint)"), QStringLiteral("∮"));
-    result.replace(QStringLiteral(R"(\forall)"), QStringLiteral("∀"));
-    result.replace(QStringLiteral(R"(\exists)"), QStringLiteral("∃"));
-    result.replace(QStringLiteral(R"(\in)"), QStringLiteral("∈"));
-    result.replace(QStringLiteral(R"(\notin)"), QStringLiteral("∉"));
-    result.replace(QStringLiteral(R"(\subset)"), QStringLiteral("⊂"));
-    result.replace(QStringLiteral(R"(\supset)"), QStringLiteral("⊃"));
-    result.replace(QStringLiteral(R"(\cup)"), QStringLiteral("∪"));
-    result.replace(QStringLiteral(R"(\cap)"), QStringLiteral("∩"));
-    result.replace(QStringLiteral(R"(\emptyset)"), QStringLiteral("∅"));
-    result.replace(QStringLiteral(R"(\land)"), QStringLiteral("∧"));
-    result.replace(QStringLiteral(R"(\lor)"), QStringLiteral("∨"));
-    result.replace(QStringLiteral(R"(\neg)"), QStringLiteral("¬"));
-    result.replace(QStringLiteral(R"(\to)"), QStringLiteral("→"));
-    result.replace(QStringLiteral(R"(\rightarrow)"), QStringLiteral("→"));
-    result.replace(QStringLiteral(R"(\leftarrow)"), QStringLiteral("←"));
-    result.replace(QStringLiteral(R"(\Rightarrow)"), QStringLiteral("⇒"));
-    result.replace(QStringLiteral(R"(\Leftarrow)"), QStringLiteral("⇐"));
-    result.replace(QStringLiteral(R"(\leftrightarrow)"), QStringLiteral("↔"));
-    result.replace(QStringLiteral(R"(\therefore)"), QStringLiteral("∴"));
-    result.replace(QStringLiteral(R"(\because)"), QStringLiteral("∵"));
-    result.replace(QStringLiteral(R"(\ldots)"), QStringLiteral("…"));
-    result.replace(QStringLiteral(R"(\cdots)"), QStringLiteral("⋯"));
+    result.replace(QStringLiteral("\\infty"), QStringLiteral("∞"));
+    result.replace(QStringLiteral("\\pm"), QStringLiteral("±"));
+    result.replace(QStringLiteral("\\mp"), QStringLiteral("∓"));
+    result.replace(QStringLiteral("\\times"), QStringLiteral("×"));
+    result.replace(QStringLiteral("\\div"), QStringLiteral("÷"));
+    result.replace(QStringLiteral("\\cdot"), QStringLiteral("·"));
+    result.replace(QStringLiteral("\\leq"), QStringLiteral("≤"));
+    result.replace(QStringLiteral("\\le"), QStringLiteral("≤"));
+    result.replace(QStringLiteral("\\geq"), QStringLiteral("≥"));
+    result.replace(QStringLiteral("\\ge"), QStringLiteral("≥"));
+    result.replace(QStringLiteral("\\neq"), QStringLiteral("≠"));
+    result.replace(QStringLiteral("\\ne"), QStringLiteral("≠"));
+    result.replace(QStringLiteral("\\approx"), QStringLiteral("≈"));
+    result.replace(QStringLiteral("\\equiv"), QStringLiteral("≡"));
+    result.replace(QStringLiteral("\\propto"), QStringLiteral("∝"));
+    result.replace(QStringLiteral("\\partial"), QStringLiteral("∂"));
+    result.replace(QStringLiteral("\\nabla"), QStringLiteral("∇"));
+    result.replace(QStringLiteral("\\sum"), QStringLiteral("∑"));
+    result.replace(QStringLiteral("\\prod"), QStringLiteral("∏"));
+    result.replace(QStringLiteral("\\int"), QStringLiteral("∫"));
+    result.replace(QStringLiteral("\\oint"), QStringLiteral("∮"));
+    result.replace(QStringLiteral("\\forall"), QStringLiteral("∀"));
+    result.replace(QStringLiteral("\\exists"), QStringLiteral("∃"));
+    result.replace(QStringLiteral("\\in"), QStringLiteral("∈"));
+    result.replace(QStringLiteral("\\notin"), QStringLiteral("∉"));
+    result.replace(QStringLiteral("\\subset"), QStringLiteral("⊂"));
+    result.replace(QStringLiteral("\\subseteq"), QStringLiteral("⊆"));
+    result.replace(QStringLiteral("\\supset"), QStringLiteral("⊃"));
+    result.replace(QStringLiteral("\\supseteq"), QStringLiteral("⊇"));
+    result.replace(QStringLiteral("\\cup"), QStringLiteral("∪"));
+    result.replace(QStringLiteral("\\cap"), QStringLiteral("∩"));
+    result.replace(QStringLiteral("\\emptyset"), QStringLiteral("∅"));
+    result.replace(QStringLiteral("\\land"), QStringLiteral("∧"));
+    result.replace(QStringLiteral("\\wedge"), QStringLiteral("∧"));
+    result.replace(QStringLiteral("\\lor"), QStringLiteral("∨"));
+    result.replace(QStringLiteral("\\vee"), QStringLiteral("∨"));
+    result.replace(QStringLiteral("\\neg"), QStringLiteral("¬"));
+    result.replace(QStringLiteral("\\lnot"), QStringLiteral("¬"));
+    result.replace(QStringLiteral("\\to"), QStringLiteral("→"));
+    result.replace(QStringLiteral("\\rightarrow"), QStringLiteral("→"));
+    result.replace(QStringLiteral("\\leftarrow"), QStringLiteral("←"));
+    result.replace(QStringLiteral("\\Rightarrow"), QStringLiteral("⇒"));
+    result.replace(QStringLiteral("\\Leftarrow"), QStringLiteral("⇐"));
+    result.replace(QStringLiteral("\\leftrightarrow"), QStringLiteral("↔"));
+    result.replace(QStringLiteral("\\Leftrightarrow"), QStringLiteral("⇔"));
+    result.replace(QStringLiteral("\\therefore"), QStringLiteral("∴"));
+    result.replace(QStringLiteral("\\because"), QStringLiteral("∵"));
+    result.replace(QStringLiteral("\\ldots"), QStringLiteral("…"));
+    result.replace(QStringLiteral("\\cdots"), QStringLiteral("⋯"));
+    result.replace(QStringLiteral("\\vdots"), QStringLiteral("⋮"));
+    result.replace(QStringLiteral("\\ddots"), QStringLiteral("⋱"));
     
-    // Superscripts and subscripts (basic)
-    result.replace(QStringLiteral(R"(^{2})"), QStringLiteral("²"));
-    result.replace(QStringLiteral(R"(^{3})"), QStringLiteral("³"));
-    result.replace(QStringLiteral(R"(^{n})"), QStringLiteral("ⁿ"));
-    result.replace(QStringLiteral(R"(_{0})"), QStringLiteral("₀"));
-    result.replace(QStringLiteral(R"(_{1})"), QStringLiteral("₁"));
-    result.replace(QStringLiteral(R"(_{2})"), QStringLiteral("₂"));
-    result.replace(QStringLiteral(R"(_{n})"), QStringLiteral("ₙ"));
+    // Number superscripts
+    result.replace(QStringLiteral("^2"), QStringLiteral("<sup>2</sup>"));
+    result.replace(QStringLiteral("^3"), QStringLiteral("<sup>3</sup>"));
+    result.replace(QStringLiteral("^n"), QStringLiteral("<sup>n</sup>"));
+    result.replace(QStringLiteral("^0"), QStringLiteral("<sup>0</sup>"));
+    result.replace(QStringLiteral("^1"), QStringLiteral("<sup>1</sup>"));
     
-    // Fractions
-    result.replace(QStringLiteral(R"(\frac{a}{b})"), QStringLiteral("ᵃ⁄ᵇ"));
-    result.replace(QStringLiteral(R"(\frac{1}{2})"), QStringLiteral("½"));
-    result.replace(QStringLiteral(R"(\frac{1}{3})"), QStringLiteral("⅓"));
-    result.replace(QStringLiteral(R"(\frac{1}{4})"), QStringLiteral("¼"));
-    result.replace(QStringLiteral(R"(\frac{3}{4})"), QStringLiteral("¾"));
+    // Number subscripts
+    result.replace(QStringLiteral("_0"), QStringLiteral("<sub>0</sub>"));
+    result.replace(QStringLiteral("_1"), QStringLiteral("<sub>1</sub>"));
+    result.replace(QStringLiteral("_2"), QStringLiteral("<sub>2</sub>"));
+    result.replace(QStringLiteral("_n"), QStringLiteral("<sub>n</sub>"));
+    
+    // Fractions - use Unicode fraction characters
+    result.replace(QStringLiteral("\\frac{1}{2}"), QStringLiteral("½"));
+    result.replace(QStringLiteral("\\frac{1}{3}"), QStringLiteral("⅓"));
+    result.replace(QStringLiteral("\\frac{2}{3}"), QStringLiteral("⅔"));
+    result.replace(QStringLiteral("\\frac{1}{4}"), QStringLiteral("¼"));
+    result.replace(QStringLiteral("\\frac{3}{4}"), QStringLiteral("¾"));
+    result.replace(QStringLiteral("\\frac{1}{5}"), QStringLiteral("⅕"));
+    result.replace(QStringLiteral("\\frac{1}{6}"), QStringLiteral("⅙"));
+    result.replace(QStringLiteral("\\frac{1}{8}"), QStringLiteral("⅛"));
+    result.replace(QStringLiteral("\\frac{3}{8}"), QStringLiteral("⅜"));
+    result.replace(QStringLiteral("\\frac{5}{8}"), QStringLiteral("⅝"));
+    result.replace(QStringLiteral("\\frac{7}{8}"), QStringLiteral("⅞"));
     
     // Square root
-    result.replace(QStringLiteral(R"(\sqrt{x})"), QStringLiteral("√x"));
-    result.replace(QStringLiteral(R"(\sqrt{2})"), QStringLiteral("√2"));
-    result.replace(QStringLiteral(R"(\sqrt{3})"), QStringLiteral("√3"));
+    result.replace(QStringLiteral("\\sqrt{"), QStringLiteral("√("));
+    result.replace(QStringLiteral("}"), QStringLiteral(")"));
     
-    // Clean up remaining backslashes for escaped chars
+    // Clean up
     result.replace(QStringLiteral("\\ "), QStringLiteral(" "));
+    result.replace(QStringLiteral("\\,"), QStringLiteral(" "));
+    result.replace(QStringLiteral("\\;"), QStringLiteral(" "));
+    result.replace(QStringLiteral("\\:"), QStringLiteral(" "));
+    result.replace(QStringLiteral("\\!"), QStringLiteral(""));
     
-    // Escape HTML
+    // Escape remaining HTML
     result.replace(QStringLiteral("&"), QStringLiteral("&amp;"));
     result.replace(QStringLiteral("<"), QStringLiteral("&lt;"));
     result.replace(QStringLiteral(">"), QStringLiteral("&gt;"));
