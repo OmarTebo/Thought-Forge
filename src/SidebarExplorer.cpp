@@ -8,8 +8,9 @@
 #include <QTreeView>
 #include <QVBoxLayout>
 
-SidebarExplorer::SidebarExplorer(QWidget *parent)
+SidebarExplorer::SidebarExplorer(QSettings *settings, QWidget *parent)
     : QWidget(parent),
+      m_settings(settings),
       m_sortCombo(nullptr),
       m_treeView(nullptr),
       m_fileModel(nullptr)
@@ -23,6 +24,11 @@ SidebarExplorer::SidebarExplorer(QWidget *parent)
     m_sortCombo->addItem(QStringLiteral("Name (Z-A)"));
     m_sortCombo->addItem(QStringLiteral("Mod Date (Newest)"));
     m_sortCombo->addItem(QStringLiteral("Mod Date (Oldest)"));
+    
+    int savedSort = m_settings->value(QStringLiteral("ExplorerSortMode"), 0).toInt();
+    m_sortCombo->setCurrentIndex(savedSort);
+    handleSortModeChanged(savedSort);
+    
     layout->addWidget(m_sortCombo);
 
     m_fileModel = new QFileSystemModel(this);
@@ -118,5 +124,6 @@ void SidebarExplorer::handleSortModeChanged(int index)
     }
 
     m_treeView->sortByColumn(column, order);
+    m_settings->setValue(QStringLiteral("ExplorerSortMode"), index);
 }
 

@@ -1,6 +1,7 @@
 #ifndef SIDEBAR_EXPLORER_H
 #define SIDEBAR_EXPLORER_H
 
+#include <QSettings>
 #include <QWidget>
 
 class QComboBox;
@@ -13,7 +14,7 @@ class SidebarExplorer : public QWidget
     Q_OBJECT
 
 public:
-    explicit SidebarExplorer(QWidget *parent = nullptr);
+    explicit SidebarExplorer(QSettings *settings, QWidget *parent = nullptr);
     ~SidebarExplorer() override = default;
 
     void setRootPath(const QString &path);
@@ -27,6 +28,7 @@ private slots:
     void handleSortModeChanged(int index);
 
 private:
+    QSettings *m_settings;
     QComboBox *m_sortCombo;
     QTreeView *m_treeView;
     QFileSystemModel *m_fileModel;

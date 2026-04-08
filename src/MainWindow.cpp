@@ -77,7 +77,7 @@ void MainWindow::createUi()
     m_mainSplitter = new QSplitter(Qt::Horizontal, this);
     setCentralWidget(m_mainSplitter);
 
-    m_sidebar = new SidebarExplorer(m_mainSplitter);
+    m_sidebar = new SidebarExplorer(m_settings, m_mainSplitter);
     m_workspace = new WorkspaceArea(Qt::Horizontal, m_mainSplitter);
     m_workspace->setTitles(tr("Editor"), tr("Preview"));
     m_workspace->setFileTitles(QStringLiteral("Untitled"));
