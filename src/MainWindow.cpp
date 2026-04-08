@@ -389,7 +389,7 @@ void MainWindow::loadFile(const QString &filePath)
 
     if (!m_currentFilePath.isEmpty()) {
         m_navHistory.resize(m_navIndex + 1);
-        m_navHistory.append(m_currentFilePath);
+        m_navHistory.append(filePath);
         m_navIndex = m_navHistory.size() - 1;
     } else {
         m_navHistory.clear();

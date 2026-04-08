@@ -155,7 +155,7 @@ QString VaultEngine::processLatexMath(const QString &text) const
             out += result.mid(lastPos, start - lastPos);
             
             QString html = convertLatexToHtml(math, true);
-            out += QStringLiteral("<pre class=\"math-block\">") + html + QStringLiteral("</pre>");
+            out += QStringLiteral("<pre style=\"background:#1a1a2e;border:1px solid #333;border-radius:6px;padding:16px 20px;margin:16px 0;text-align:center;font-family:'Cambria Math','STIX Two Math',serif;font-size:1.1em;color:#e0e0e0;\">") + html + QStringLiteral("</pre>");
             
             lastPos = end;
         }
@@ -183,7 +183,7 @@ QString VaultEngine::processLatexMath(const QString &text) const
             out += result.mid(lastPos, start - lastPos);
             
             QString html = convertLatexToHtml(math, false);
-            out += QStringLiteral("<code class=\"math-inline\">") + html + QStringLiteral("</code>");
+            out += QStringLiteral("<code style=\"background:#2d2d4d;padding:2px 6px;border-radius:4px;font-family:'Cambria Math','STIX Two Math',serif;color:#a0a0ff;\">") + html + QStringLiteral("</code>");
             
             lastPos = end;
         }
