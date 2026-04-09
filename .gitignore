@@ -10,3 +10,5 @@
 # Release builds
 /release/
 
+# KaTeX Engine for LaTeX
+/KaTeX/

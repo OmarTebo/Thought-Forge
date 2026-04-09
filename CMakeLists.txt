@@ -14,7 +14,7 @@ set(CMAKE_AUTORCC OFF)
 set(CMAKE_PREFIX_PATH "D:/Software/msys2/ucrt64")
 
 # Find Qt6 (Requiring at least 6.10 as requested)
-find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui Widgets)
+find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui Widgets WebEngineWidgets)
 
 # Source files
 set(SOURCES
@@ -41,5 +41,6 @@ target_link_libraries(ThoughtForge PRIVATE
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
+    Qt6::WebEngineWidgets
 )
 
