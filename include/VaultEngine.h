@@ -8,7 +8,7 @@
 class VaultEngine
 {
 public:
-    VaultEngine() = default;
+    VaultEngine();
 
     void buildVaultIndex(const QString &vaultRoot);
     QString processObsidianLinks(const QString &rawText) const;
@@ -16,9 +16,9 @@ public:
     QList<QString> noteNames() const;
 
 private:
-    QString convertLatexToQtHtml(const QString &latex) const;
+    QByteArray renderLatexToBase64Png(const QString &latex, bool displayMode) const;
+
     QHash<QString, QString> m_vaultIndex;
 };
 
-#endif // VAULTENGINE_H
-
+#endif

@@ -25,6 +25,7 @@
 #include <QStringConverter>
 #include <QToolBar>
 #include <QUrl>
+#include <QIcon>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
@@ -65,6 +66,7 @@ MainWindow::MainWindow(QWidget *parent)
     updatePreview();
     updateWindowTitle();
     updateNavigationButtons();
+    setWindowIcon(QIcon(QStringLiteral("thoughtforge.ico")));
 }
 
 MainWindow::~MainWindow()

@@ -1,14 +1,17 @@
-# Build directory
-/build/
+# build directory
+build/
 
-# VS Code workspace settings
-/.vscode/
+# release builds
+release/
 
-# OpenCode cache
+# release package
+thoughtforge.zip
+
+# vs code workspace settings
+.vscode/
+
+# opencode cache
 .cache/
 
-# Release builds
-/release/
-
-# KaTeX Engine for LaTeX
-/KaTeX/
+# katex (deprecated, use microtex instead)
+KaTeX/

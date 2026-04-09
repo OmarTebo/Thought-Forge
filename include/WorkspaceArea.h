@@ -5,9 +5,9 @@
 #include <QSplitter>
 
 class QLabel;
+class QTextBrowser;
 class QTextEdit;
 class QUrl;
-class QWebEngineView;
 class WikiLinkCompleter;
 
 class WorkspaceArea : public QSplitter
@@ -24,10 +24,10 @@ public:
     void setTitles(const QString &editorTitle, const QString &viewerTitle);
     void setFileTitles(const QString &fileName);
     void clearEditor();
-    void setHtmlContent(const QString &html);
+    void setProcessedMarkdown(const QString &markdown);
 
     QTextEdit *editor() const;
-    QWebEngineView *viewer() const;
+    QTextBrowser *viewer() const;
 
     void showEditorOnly();
     void showViewerOnly();
@@ -41,21 +41,17 @@ signals:
 
 private slots:
     void onLinkSelected(const QString &linkText);
-    void onViewLoadFinished(bool ok);
 
 private:
     bool eventFilter(QObject *obj, QEvent *event) override;
-    void updateHtml();
 
     QLabel *m_editorLabel;
     QLabel *m_viewerLabel;
     QLabel *m_editorTitle;
     QLabel *m_viewerTitle;
     QTextEdit *m_editor;
-    QWebEngineView *m_viewer;
+    QTextBrowser *m_viewer;
     WikiLinkCompleter *m_completer;
-    QString m_pendingHtml;
 };
 
 #endif // WORKSPACEAREA_H
-
